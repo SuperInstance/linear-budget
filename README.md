@@ -84,6 +84,22 @@ assert!(ledger.check_conservation(&[&reserve]));
   it well); this crate is totals and conservation.
 - Amounts are `u64` minor units; overflow is checked and refused.
 
+## Not this? Look next
+
+- Across machines / under partition? Use [escrow-crdt](https://github.com/SuperInstance/escrow-crdt); linearity here is per-process. This crate types the local half of the conservation law.
+- Need rate limiting / expiry / refill policies? That is a governor's job; this crate is totals and conservation, amounts `u64` minor units, overflow checked and refused.
+- `mint` can be called anywhere — creation is visible, not impossible; treat mint sites like `unsafe` in review. Need audit of a conserved total over time? [conservation-core](https://github.com/SuperInstance/conservation-core).
+
+## Goes with
+
+Recipe: `Budget<R>` tokens (Tokens/Money/Time/PrivacyEpsilon) → spend leaves `Receipt<R>` → receipts feed [proof-carrying-generation](https://github.com/SuperInstance/proof-carrying-generation) traces as grounded metrics, and rights distribution to [escrow-crdt](https://github.com/SuperInstance/escrow-crdt) for replicas. Double-spend/clone are compile errors, not runtime checks.
+
+## Help improve / expand
+
+- Expiry/refill as explicit policy types (not hidden in Budget): state conservation equation with refill terms.
+- Serde/wire form for Receipt with replay protection: a replayed receipt must be refused in tests.
+- A program that double-spends and compiles falsifies the core claim — submit it.
+
 ## Where this fits
 
 The in-process member of the conservation family: `escrow-crdt`
