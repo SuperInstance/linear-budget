@@ -1,0 +1,17 @@
+[package]
+name = "linear-budget"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SuperInstance/linear-budget"
+description = "Budget-typed APIs: move-only linear budget tokens for tokens, money, time and privacy epsilon with exact conservation"
+homepage = "https://crates.io/crates/linear-budget"
+documentation = "https://docs.rs/linear-budget"
+readme = "README.md"
+keywords = ["budget", "linear-types", "typestate", "privacy", "tokens"]
+categories = ["algorithms", "mathematics", "data-structures"]
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
